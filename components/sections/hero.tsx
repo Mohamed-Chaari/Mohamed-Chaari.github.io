@@ -99,17 +99,19 @@ function AnimatedParticleGraph() {
 
 export function HeroSection() {
   const reducedMotion = useReducedMotion();
+  const heroTitle = 'Data Engineer | Cloud Architect | Big Data Specialist';
+  const heroBio =
+    'Top-ranking Computer Science student at ISIMS Sfax (GPA: 15.43/20), specializing in Big Data & Analytics. Expert in architecting robust cloud infrastructures and end-to-end ETL pipelines.';
 
   const items = [
     <p key="eyebrow" className="text-sm text-muted-foreground">
-      Data Engineer | Cloud Architect | Big Data Specialist
+      {heroTitle}
     </p>,
     <h1 key="title" className="text-4xl font-semibold tracking-tight sm:text-6xl">
       Mohamed Chaari
     </h1>,
     <p key="tagline" className="max-w-2xl text-base text-muted-foreground sm:text-lg">
-      Top-ranking Computer Science student at ISIMS Sfax (GPA: 15.43/20), specializing in Big Data &amp; Analytics. Expert in
-      architecting robust cloud infrastructures and end-to-end ETL pipelines.
+      {heroBio}
     </p>,
     <div key="actions" className="flex flex-wrap items-center gap-3">
       <Link href="#projects" className={cn(buttonVariants({ variant: 'default' }))}>
