@@ -1,0 +1,49 @@
+---
+# Required: project title shown on cards and detail page
+title: 'Project Name'
+# Required: short description shown on cards and metadata
+description: 'One-line project summary.'
+# Required: tags used for high-level categorization
+tags:
+  - 'Tag A'
+  - 'Tag B'
+# Required: stack shown as badges on cards
+stack:
+  - 'TypeScript'
+  - 'Next.js'
+# Required: true to make this project the top highlight card
+featured: false
+# Required: ISO date string, used for sorting (newest first)
+date: '2026-01-01'
+# Optional: source repository URL
+github: 'https://github.com/your-org/your-repo'
+# Optional: live demo URL
+live: 'https://example.com'
+# Optional: path in /public for card/detail image
+cover: '/project-cover.png'
+---
+
+# Copy this file, rename it, fill in the fields. Done.
+
+## Context
+
+Describe the business or engineering context.
+
+## Scope
+
+- Key responsibility 1
+- Key responsibility 2
+
+<Callout>
+Use this block to surface an important technical decision.
+</Callout>
+
+<Metric label="Latency" value="120ms p95" />
+
+## Example
+
+```ts
+function stableResponseTime(samples: number[]) {
+  return Math.max(...samples);
+}
+```

@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+
+:root {
+  --background: oklch(0.145 0.01 257);
+  --foreground: oklch(0.985 0 0);
+  --muted: oklch(0.24 0.01 257);
+  --muted-foreground: oklch(0.72 0.01 257);
+  --accent: oklch(0.28 0.03 262);
+  --accent-foreground: oklch(0.985 0 0);
+  --border: oklch(0.3 0.01 257);
+  --ring: oklch(0.72 0.08 256);
+  --card: oklch(0.19 0.01 257);
+}
+
+.light {
+  --background: oklch(0.99 0 0);
+  --foreground: oklch(0.16 0 0);
+  --muted: oklch(0.96 0 0);
+  --muted-foreground: oklch(0.52 0 0);
+  --accent: oklch(0.92 0.01 255);
+  --accent-foreground: oklch(0.18 0 0);
+  --border: oklch(0.88 0 0);
+  --ring: oklch(0.64 0.18 260);
+  --card: oklch(1 0 0);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: 'rlig' 1, 'calt' 1;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+@layer utilities {
+  .bg-background {
+    background-color: var(--background);
+  }
+
+  .text-foreground {
+    color: var(--foreground);
+  }
+
+  .bg-card {
+    background-color: var(--card);
+  }
+
+  .text-muted-foreground {
+    color: var(--muted-foreground);
+  }
+
+  .bg-muted {
+    background-color: var(--muted);
+  }
+
+  .bg-accent {
+    background-color: var(--accent);
+  }
+
+  .text-accent-foreground {
+    color: var(--accent-foreground);
+  }
+
+  .border-border {
+    border-color: var(--border);
+  }
+
+  .ring-ring {
+    --tw-ring-color: var(--ring);
+  }
+}

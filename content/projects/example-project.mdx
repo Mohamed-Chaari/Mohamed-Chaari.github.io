@@ -1,0 +1,44 @@
+---
+title: 'Data Reliability Platform'
+description: 'A production data quality platform with SLA monitoring, automated incident routing, and warehouse contract checks.'
+tags:
+  - 'Data Engineering'
+  - 'Reliability'
+  - 'AWS'
+stack:
+  - 'TypeScript'
+  - 'Airflow'
+  - 'dbt'
+  - 'PostgreSQL'
+featured: true
+date: '2026-02-15'
+github: 'https://github.com/Mohamed-Chaari/Mohamed-Chaari.github.io'
+live: 'https://example.com'
+cover: '/project-cover.png'
+---
+
+## Context
+
+A multi-team analytics organization needed consistent data contracts and faster incident triage when scheduled pipelines missed SLAs.
+
+## What I built
+
+- Contract checks executed before each critical transformation step.
+- SLA monitors integrated with ownership metadata for escalation routing.
+- Runbook links attached directly to alert payloads.
+
+<Callout>
+The platform reduced alert-to-owner assignment time and made pipeline ownership explicit across teams.
+</Callout>
+
+<Metric label="Mean time to acknowledge" value="-43%" />
+
+## Operational notes
+
+```ts
+export function classifyPipelineStatus(delayMinutes: number) {
+  if (delayMinutes < 5) return 'healthy';
+  if (delayMinutes < 20) return 'degraded';
+  return 'critical';
+}
+```
