@@ -7,45 +7,46 @@ export type SkillItem = {
 };
 
 export type SkillCategory = {
-  category: 'Data Pipelines' | 'Cloud & Infra' | 'Backend' | 'DevOps';
+  category: 'Data Engineering' | 'Cloud & DevOps' | 'Databases' | 'Software Arch';
   skills: SkillItem[];
 };
 
 export const skillCategories: SkillCategory[] = [
   {
-    category: 'Data Pipelines',
+    category: 'Data Engineering',
     skills: [
-      { name: 'Apache Airflow', icon: 'Workflow', level: 'expert' },
-      { name: 'Apache Spark', icon: 'DatabaseZap', level: 'proficient' },
-      { name: 'dbt', icon: 'GitBranch', level: 'proficient' },
-      { name: 'Kafka', icon: 'Waypoints', level: 'familiar' }
+      { name: 'Python', icon: 'FileJson2', level: 'expert' },
+      { name: 'Apache Spark', icon: 'Database', level: 'expert' },
+      { name: 'Kafka', icon: 'Waypoints', level: 'proficient' },
+      { name: 'Airflow', icon: 'Workflow', level: 'expert' },
+      { name: 'Hadoop', icon: 'Boxes', level: 'proficient' },
+      { name: 'ETL/ELT Modeling', icon: 'GitBranch', level: 'expert' }
     ]
   },
   {
-    category: 'Cloud & Infra',
+    category: 'Cloud & DevOps',
     skills: [
-      { name: 'AWS', icon: 'Cloud', level: 'expert' },
-      { name: 'Terraform', icon: 'Boxes', level: 'proficient' },
-      { name: 'Kubernetes', icon: 'ShipWheel', level: 'familiar' },
-      { name: 'Serverless', icon: 'Cpu', level: 'proficient' }
-    ]
-  },
-  {
-    category: 'Backend',
-    skills: [
-      { name: 'Node.js', icon: 'Server', level: 'expert' },
-      { name: 'TypeScript', icon: 'FileCode2', level: 'expert' },
-      { name: 'Python', icon: 'FileJson2', level: 'proficient' },
-      { name: 'PostgreSQL', icon: 'Database', level: 'expert' }
-    ]
-  },
-  {
-    category: 'DevOps',
-    skills: [
-      { name: 'GitHub Actions', icon: 'GitPullRequest', level: 'expert' },
+      { name: 'AWS (S3, Redshift, Glue, IAM)', icon: 'Cloud', level: 'expert' },
       { name: 'Docker', icon: 'Container', level: 'proficient' },
-      { name: 'Prometheus', icon: 'Activity', level: 'familiar' },
-      { name: 'Grafana', icon: 'LineChart', level: 'familiar' }
+      { name: 'CI/CD Pipelines', icon: 'GitPullRequest', level: 'proficient' },
+      { name: 'Linux/Bash', icon: 'Cpu', level: 'proficient' }
+    ]
+  },
+  {
+    category: 'Databases',
+    skills: [
+      { name: 'PostgreSQL', icon: 'Database', level: 'expert' },
+      { name: 'MySQL', icon: 'Database', level: 'proficient' },
+      { name: 'NoSQL (MongoDB, Cassandra, Neo4j)', icon: 'Server', level: 'proficient' }
+    ]
+  },
+  {
+    category: 'Software Arch',
+    skills: [
+      { name: 'Java', icon: 'FileCode2', level: 'proficient' },
+      { name: 'JavaScript', icon: 'FileCode2', level: 'proficient' },
+      { name: 'RESTful APIs', icon: 'Waypoints', level: 'expert' },
+      { name: 'Agile Workflows', icon: 'Workflow', level: 'expert' }
     ]
   }
 ];
