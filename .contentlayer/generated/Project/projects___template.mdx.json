@@ -1,0 +1,31 @@
+{
+  "title": "Project Name",
+  "description": "One-line project summary.",
+  "tags": [
+    "Tag A",
+    "Tag B"
+  ],
+  "stack": [
+    "TypeScript",
+    "Next.js"
+  ],
+  "featured": false,
+  "date": "2026-01-01T00:00:00.000Z",
+  "github": "https://github.com/your-org/your-repo",
+  "live": "https://example.com",
+  "cover": "/project-cover.png",
+  "body": {
+    "raw": "\n# Copy this file, rename it, fill in the fields. Done.\n\n## Context\n\nDescribe the business or engineering context.\n\n## Scope\n\n- Key responsibility 1\n- Key responsibility 2\n\n<Callout>\nUse this block to surface an important technical decision.\n</Callout>\n\n<Metric label=\"Latency\" value=\"120ms p95\" />\n\n## Example\n\n```ts\nfunction stableResponseTime(samples: number[]) {\n  return Math.max(...samples);\n}\n```\n",
+    "code": "var Component=(()=>{var u=Object.create;var c=Object.defineProperty;var m=Object.getOwnPropertyDescriptor;var f=Object.getOwnPropertyNames;var x=Object.getPrototypeOf,g=Object.prototype.hasOwnProperty;var y=(n,e)=>()=>(e||n((e={exports:{}}).exports,e),e.exports),b=(n,e)=>{for(var r in e)c(n,r,{get:e[r],enumerable:!0})},s=(n,e,r,i)=>{if(e&&typeof e==\"object\"||typeof e==\"function\")for(let o of f(e))!g.call(n,o)&&o!==r&&c(n,o,{get:()=>e[o],enumerable:!(i=m(e,o))||i.enumerable});return n};var j=(n,e,r)=>(r=n!=null?u(x(n)):{},s(e||!n||!n.__esModule?c(r,\"default\",{value:n,enumerable:!0}):r,n)),_=n=>s(c({},\"__esModule\",{value:!0}),n);var a=y((D,l)=>{l.exports=_jsx_runtime});var C={};b(C,{default:()=>d,frontmatter:()=>M});var t=j(a()),M={title:\"Project Name\",description:\"One-line project summary.\",tags:[\"Tag A\",\"Tag B\"],stack:[\"TypeScript\",\"Next.js\"],featured:!1,date:\"2026-01-01\",github:\"https://github.com/your-org/your-repo\",live:\"https://example.com\",cover:\"/project-cover.png\"};function p(n){let e={code:\"code\",h1:\"h1\",h2:\"h2\",li:\"li\",p:\"p\",pre:\"pre\",ul:\"ul\",...n.components},{Callout:r,Metric:i}=e;return r||h(\"Callout\",!0),i||h(\"Metric\",!0),(0,t.jsxs)(t.Fragment,{children:[(0,t.jsx)(e.h1,{children:\"Copy this file, rename it, fill in the fields. Done.\"}),`\n`,(0,t.jsx)(e.h2,{children:\"Context\"}),`\n`,(0,t.jsx)(e.p,{children:\"Describe the business or engineering context.\"}),`\n`,(0,t.jsx)(e.h2,{children:\"Scope\"}),`\n`,(0,t.jsxs)(e.ul,{children:[`\n`,(0,t.jsx)(e.li,{children:\"Key responsibility 1\"}),`\n`,(0,t.jsx)(e.li,{children:\"Key responsibility 2\"}),`\n`]}),`\n`,(0,t.jsx)(r,{children:(0,t.jsx)(e.p,{children:\"Use this block to surface an important technical decision.\"})}),`\n`,(0,t.jsx)(i,{label:\"Latency\",value:\"120ms p95\"}),`\n`,(0,t.jsx)(e.h2,{children:\"Example\"}),`\n`,(0,t.jsx)(e.pre,{children:(0,t.jsx)(e.code,{className:\"language-ts\",children:`function stableResponseTime(samples: number[]) {\n  return Math.max(...samples);\n}\n`})})]})}function d(n={}){let{wrapper:e}=n.components||{};return e?(0,t.jsx)(e,{...n,children:(0,t.jsx)(p,{...n})}):p(n)}function h(n,e){throw new Error(\"Expected \"+(e?\"component\":\"object\")+\" `\"+n+\"` to be defined: you likely forgot to import, pass, or provide it.\")}return _(C);})();\n;return Component;"
+  },
+  "_id": "projects/_template.mdx",
+  "_raw": {
+    "sourceFilePath": "projects/_template.mdx",
+    "sourceFileName": "_template.mdx",
+    "sourceFileDir": "projects",
+    "contentType": "mdx",
+    "flattenedPath": "projects/_template"
+  },
+  "type": "Project",
+  "slug": "_template"
+}
