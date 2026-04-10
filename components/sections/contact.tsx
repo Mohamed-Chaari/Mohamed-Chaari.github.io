@@ -34,6 +34,7 @@ const socialLinks = [
 export function ContactSection() {
   const reducedMotion = useReducedMotion();
   const [status, setStatus] = useState<FormStatus>({ type: 'idle' });
+  const web3FormsKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
 
   const {
     register,
@@ -48,20 +49,36 @@ export function ContactSection() {
   const onSubmit = handleSubmit(async (values) => {
     setStatus({ type: 'idle' });
 
-    const response = await fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(values)
-    });
-
-    if (!response.ok) {
-      const payload = (await response.json()) as { error?: string };
-      setStatus({ type: 'error', message: payload.error ?? 'Could not send message.' });
+    if (!web3FormsKey) {
+      setStatus({ type: 'error', message: 'Contact form is not configured.' });
       return;
     }
 
-    reset();
-    setStatus({ type: 'success', message: 'Message sent. I will reply soon.' });
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          access_key: web3FormsKey,
+          name: values.name,
+          email: values.email,
+          message: values.message,
+          subject: 'Portfolio message'
+        })
+      });
+
+      const payload = (await response.json()) as { success?: boolean; message?: string };
+
+      if (!response.ok || !payload.success) {
+        setStatus({ type: 'error', message: payload.message ?? 'Could not send message.' });
+        return;
+      }
+
+      reset();
+      setStatus({ type: 'success', message: 'Message sent. I will reply soon.' });
+    } catch {
+      setStatus({ type: 'error', message: 'Could not send message.' });
+    }
   });
 
   return (

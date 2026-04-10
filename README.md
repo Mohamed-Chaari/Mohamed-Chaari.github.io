@@ -1,6 +1,6 @@
 # Mohamed Chaari — Portfolio
 
-Production-ready personal portfolio built with Next.js 15 App Router, strict TypeScript, Tailwind CSS v4, Framer Motion, Contentlayer2 MDX content, and a Resend-powered contact API.
+Production-ready personal portfolio built with Next.js 15 App Router, strict TypeScript, Tailwind CSS v4, Framer Motion, Contentlayer2 MDX content, and a Web3Forms-powered contact form.
 
 ## Setup
 
@@ -26,17 +26,16 @@ Production-ready personal portfolio built with Next.js 15 App Router, strict Typ
 
 ## Environment variables
 
-| Variable         | Required | Description                           |
-| ---------------- | -------- | ------------------------------------- |
-| `RESEND_API_KEY` | Yes      | API key used by `/api/contact` route. |
-| `CONTACT_EMAIL`  | Yes      | Recipient email for contact form.     |
+| Variable                    | Required | Description                      |
+| --------------------------- | -------- | -------------------------------- |
+| `NEXT_PUBLIC_WEB3FORMS_KEY` | Yes      | Public key used by contact form. |
 
-## Deploy to Vercel
+## Deploy to GitHub Pages
 
-1. Push the repository to GitHub.
-2. Import project in Vercel.
-3. Configure `RESEND_API_KEY` and `CONTACT_EMAIL` in Vercel project settings.
-4. Deploy. `vercel.json` is already configured for Next.js.
+1. In the repository settings, set **Pages → Source** to **GitHub Actions**.
+2. Add repository secret `NEXT_PUBLIC_WEB3FORMS_KEY`.
+3. Push to `main`.
+4. The workflow in `.github/workflows/deploy.yml` builds and deploys the static `out/` export.
 
 ## Validation
 
