@@ -2,7 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Github, Linkedin, Mail, Twitter } from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -25,10 +25,9 @@ type FormStatus =
   | { type: 'error'; message: string };
 
 const socialLinks = [
-  { href: 'https://github.com/Mohamed-Chaari', label: '@Mohamed-Chaari', icon: Github },
-  { href: 'https://www.linkedin.com/in/mohamed-chaari/', label: '/in/mohamed-chaari', icon: Linkedin },
-  { href: 'mailto:hello@example.com', label: 'hello@example.com', icon: Mail },
-  { href: 'https://x.com/mohamed_chaari', label: '@mohamed_chaari', icon: Twitter }
+  { href: 'https://github.com/Mohamed-Chaari', label: 'github.com/Mohamed-Chaari', icon: Github },
+  { href: 'https://linkedin.com/in/chaari-mohamed', label: 'linkedin.com/in/chaari-mohamed', icon: Linkedin },
+  { href: 'mailto:mohamed.chaari.cs@gmail.com', label: 'mohamed.chaari.cs@gmail.com', icon: Mail }
 ];
 
 export function ContactSection() {
@@ -84,10 +83,7 @@ export function ContactSection() {
   return (
     <section id="contact" className="py-20" aria-labelledby="contact-heading">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          title="Contact"
-          subtitle="If you have a project in motion or an infrastructure challenge to solve, send a message."
-        />
+        <SectionHeading title="Contact" subtitle="If you have a project in motion or an infrastructure challenge to solve, send a message." />
 
         <div className="grid gap-8 lg:grid-cols-2">
           <motion.div
@@ -98,7 +94,7 @@ export function ContactSection() {
             className="space-y-6"
           >
             <p className="max-w-xl text-muted-foreground">
-              I focus on backend and data systems where reliability matters. Open to senior engineering and cloud architecture conversations.
+              I focus on data engineering and cloud architecture where reliability and scale matter. Open to data, platform, and cloud opportunities.
             </p>
 
             <ul className="space-y-3">
