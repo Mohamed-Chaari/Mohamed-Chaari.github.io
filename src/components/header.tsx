@@ -87,6 +87,11 @@ export function Header() {
         </a>
         <ThemeToggle />
       </nav>
+      {/* Shows how far down the page you are. */}
+      <div
+        aria-hidden
+        className="scroll-progress bg-accent absolute inset-x-0 -bottom-px h-0.5 origin-left scale-x-0"
+      />
     </header>
   );
 }

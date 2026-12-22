@@ -8,7 +8,7 @@ export function ProjectCard({ project }: { project: Project }) {
 
   return (
     <article
-      className={`hover:border-accent flex flex-col gap-4 rounded-xl border p-6 transition-[border-color,translate] duration-200 motion-safe:hover:-translate-y-1 sm:p-8 ${small ? 'md:col-span-2' : 'bg-card'}`}
+      className={`flow-card hover:border-accent flex flex-col gap-4 rounded-xl border p-6 transition-[border-color,translate] duration-200 motion-safe:hover:-translate-y-1 sm:p-8 ${small ? 'md:col-span-2' : 'bg-card'}`}
     >
       <div>
         <p className="text-muted-foreground text-sm">{project.kind}</p>

@@ -37,7 +37,7 @@ export function CopyEmail({ email }: { email: string }) {
         <button
           type="button"
           onClick={copy}
-          className="inline-flex h-11 items-center gap-2 rounded-md bg-white px-4 text-sm font-medium text-[#185fa5] transition-colors hover:bg-[#e3eefa]"
+          className="text-band hover:bg-band-soft inline-flex h-11 items-center gap-2 rounded-md bg-white px-4 text-sm font-medium transition-colors"
         >
           <Icon className="size-4" aria-hidden />
           Copy email

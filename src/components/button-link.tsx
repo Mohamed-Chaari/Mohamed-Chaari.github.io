@@ -8,7 +8,7 @@ type Props = {
 };
 
 const styles = {
-  solid: 'bg-button text-white hover:bg-button-hover',
+  solid: 'bg-button text-button-text hover:bg-button-hover',
   outline: 'border bg-background hover:bg-muted'
 };
 
