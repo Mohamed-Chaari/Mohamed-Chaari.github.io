@@ -18,7 +18,7 @@ export function FigureFlow({ figures, note }: Props) {
             <li key={figure.label}>
               <span className="flex items-center gap-3">
                 <span
-                  className={`text-2xl font-semibold tracking-tight tabular-nums sm:text-3xl lg:text-5xl ${last ? 'text-accent' : ''}`}
+                  className={`text-2xl font-semibold tracking-tight tabular-nums sm:text-3xl lg:text-5xl ${last ? '' : 'text-muted-foreground'}`}
                 >
                   <CountUp value={figure.value} />
                 </span>

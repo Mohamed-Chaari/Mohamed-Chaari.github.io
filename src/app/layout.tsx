@@ -34,7 +34,7 @@ export default function RootLayout({
         >
           <a
             href="#main"
-            className="focus:bg-button sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:text-white"
+            className="focus:bg-button focus:text-button-text sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2"
           >
             Skip to content
           </a>

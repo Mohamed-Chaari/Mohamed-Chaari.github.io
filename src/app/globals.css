@@ -1,33 +1,38 @@
 @import 'tailwindcss';
 
-/* Colours. :root is the dark theme (the default), .light is the light theme.
-   To change the main colour, change --accent, --button, --button-hover and --band. */
+/* Colours: every shade is a grey, from 0 (black) to 1 (white).
+   :root is the dark theme (the default), .light is the light theme. */
 :root {
-  --background: oklch(0.145 0.006 50);
+  --background: oklch(0.15 0 0);
   --foreground: oklch(0.985 0 0);
-  --muted: oklch(0.24 0.006 50);
-  --muted-foreground: oklch(0.75 0.006 50);
-  --border: oklch(0.3 0.006 50);
-  --card: oklch(0.19 0.006 50);
-  /* The accent is lighter here, so it is readable on the dark background. */
-  --accent: #ff8f57;
-  --button: #c2410c;
-  --button-hover: #9a3412;
+  --muted: oklch(0.27 0 0);
+  --muted-foreground: oklch(0.72 0 0);
+  --border: oklch(0.33 0 0);
+  --card: oklch(0.2 0 0);
+  /* Links, small labels and the clean side of the moving background. */
+  --accent: oklch(0.89 0 0);
+  --button: oklch(0.92 0 0);
+  --button-hover: oklch(0.8 0 0);
+  --button-text: oklch(0.18 0 0);
+  /* The block behind the photo. */
+  --frame: oklch(0.55 0 0);
   /* The contact band, the same in both themes. */
-  --band: #b93c0b;
-  --band-soft: #ffe9dc;
+  --band: oklch(0.3 0 0);
+  --band-soft: oklch(0.88 0 0);
 }
 
 .light {
-  --background: oklch(0.97 0.002 50);
-  --foreground: oklch(0.16 0 0);
-  --muted: oklch(0.94 0.003 50);
-  --muted-foreground: oklch(0.46 0 0);
-  --border: oklch(0.88 0 0);
+  --background: oklch(0.965 0 0);
+  --foreground: oklch(0.17 0 0);
+  --muted: oklch(0.925 0 0);
+  --muted-foreground: oklch(0.47 0 0);
+  --border: oklch(0.86 0 0);
   --card: oklch(1 0 0);
-  --accent: #b93c0b;
-  --button: #c2410c;
-  --button-hover: #9a3412;
+  --accent: oklch(0.34 0 0);
+  --button: oklch(0.24 0 0);
+  --button-hover: oklch(0.4 0 0);
+  --button-text: oklch(1 0 0);
+  --frame: oklch(0.45 0 0);
 }
 
 /* Makes the colours available as Tailwind classes: bg-card, text-accent, ... */
@@ -41,6 +46,8 @@
   --color-accent: var(--accent);
   --color-button: var(--button);
   --color-button-hover: var(--button-hover);
+  --color-button-text: var(--button-text);
+  --color-frame: var(--frame);
   --color-band: var(--band);
   --color-band-soft: var(--band-soft);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -65,7 +72,7 @@
 
   ::selection {
     background-color: var(--button);
-    color: white;
+    color: var(--button-text);
   }
 }
 
@@ -125,23 +132,27 @@
 }
 
 @keyframes flow-step {
-  25% {
-    color: var(--accent);
-    transform: translateY(-2px);
+  12% {
+    opacity: 0.35;
   }
-  50% {
-    color: inherit;
+  35% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+  55% {
     transform: none;
   }
 }
 /* The same movement under a second name, so hovering can start it again. */
 @keyframes flow-step-again {
-  25% {
-    color: var(--accent);
-    transform: translateY(-2px);
+  12% {
+    opacity: 0.35;
   }
-  50% {
-    color: inherit;
+  35% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+  55% {
     transform: none;
   }
 }

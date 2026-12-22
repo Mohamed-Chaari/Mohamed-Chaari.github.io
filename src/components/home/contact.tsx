@@ -5,7 +5,7 @@ import { CopyEmail } from '@/components/home/copy-email';
 import { ExternalLink } from '@/components/external-link';
 import { profile } from '@/data/profile';
 
-// The coloured band. Inside it the accent colour is white, so links and focus rings stay readable.
+// The dark band. Inside it the accent colour is white, so links and focus rings stay readable.
 export function Contact() {
   return (
     <section
