@@ -1,6 +1,5 @@
 node_modules/
 .next/
 out/
-.env
-.contentlayer/
+.env*
 tsconfig.tsbuildinfo

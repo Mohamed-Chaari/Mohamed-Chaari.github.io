@@ -1,15 +1,7 @@
-import { createContentlayerPlugin } from 'next-contentlayer2';
-
-const withContentlayer = createContentlayerPlugin({
-  configPath: './contentlayer.config.ts'
-});
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export',
-  images: {
-    unoptimized: true
-  }
+  // Build plain HTML files into out/, which is what GitHub Pages serves.
+  output: 'export'
 };
 
-export default withContentlayer(nextConfig);
+export default nextConfig;
