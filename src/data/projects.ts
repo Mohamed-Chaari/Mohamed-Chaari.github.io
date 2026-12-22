@@ -1,7 +1,7 @@
 // All project text lives here. The order in this list is the order on the site.
 //
 // - "slug" is the page address: 'goalflow' becomes /projects/goalflow. Do not change it later.
-// - "size" is 'featured' (wide, with a screenshot), 'normal' or 'small'.
+// - "size" is 'featured' (wide, with a screenshot) or 'normal'.
 // - "repo" is optional. If there is no public repo, use "codeNote" instead.
 // - "page" is optional. Without it, the project has a card but no page of its own.
 
@@ -38,7 +38,7 @@ export type Project = {
   slug: string;
   title: string;
   kind: string;
-  size: 'featured' | 'normal' | 'small';
+  size: 'featured' | 'normal';
   summary: string;
   tools: string[];
   // Optional: the path of the data, shown on the card.
@@ -160,11 +160,10 @@ export const projects: Project[] = [
     kind: 'Team project',
     size: 'normal',
     summary:
-      'Weather data for 221 cities in Tunisia’s 24 governorates: about 403,000 daily rows from 2020 to 2024, and current conditions refreshed every 15 minutes. Kafka feeds PostgreSQL, invalid messages go to a dead letter queue, and Airflow computes daily statistics.',
+      'Weather data for 221 cities in Tunisia’s 24 governorates: about 403,000 daily rows from 2020 to 2024, and current conditions refreshed every 15 minutes. Kafka feeds PostgreSQL, invalid messages go to a dead letter queue, and Airflow computes daily statistics. My part: the Kafka ingestion, the Airflow scheduling and the REST API.',
     flow: ['Weather data', 'Kafka', 'PostgreSQL', 'FastAPI'],
-    tools: ['Kafka', 'PostgreSQL', 'Airflow', 'FastAPI'],
+    tools: ['Kafka', 'PostgreSQL', 'TimescaleDB', 'Airflow', 'FastAPI'],
     codeNote: 'Code available on request'
-    // No "page" yet: my own part in the team still has to be written.
   },
   {
     slug: 'goalflow',
@@ -229,50 +228,6 @@ export const projects: Project[] = [
         'Each run fetches only the last 10 finished matches per league.',
         'Spark reads the topics from the start on every run, so old standings are processed again.',
         'It runs on one machine with Docker Compose.'
-      ]
-    }
-  },
-  {
-    slug: 'uniecosync-ai',
-    title: 'UniEcoSync AI',
-    kind: 'Built for the IEEE TechResolve Challenge 3.0',
-    size: 'small',
-    summary:
-      'A prototype for reporting problems on a campus, with an Android screen to take a photo and a Spring Boot API to store the report.',
-    tools: ['Java', 'Android', 'Spring Boot', 'H2'],
-    repo: 'https://github.com/Mohamed-Chaari/UniEcoSync_AI',
-    page: {
-      description:
-        'A campus issue reporting prototype for the IEEE TechResolve Challenge 3.0, with an Android app and a Spring Boot API.',
-      problem: [
-        'The challenge project was about saving energy and resources on a campus. This part lets a student report a problem, such as a water leak, with a photo and a short text.'
-      ],
-      diagram: [
-        [{ title: 'Android app', text: 'Takes a photo and a description' }],
-        [
-          {
-            title: 'Spring Boot API',
-            text: 'Receives the report and gives it a category'
-          }
-        ],
-        [{ title: 'H2 database', text: 'Stores the report in memory' }]
-      ],
-      diagramNote:
-        'This is the design of the current version. The app and the API still have to be connected, see Limits.',
-      decisions: [
-        {
-          title: 'Moved to Java',
-          text: 'The first version used FastAPI, Expo and Firebase. The current one uses Spring Boot and a native Android screen.'
-        },
-        {
-          title: 'In-memory database',
-          text: 'H2 starts with the API, so there is no database to install.'
-        }
-      ],
-      limits: [
-        'The AI step is simulated in the current version: every report gets the same category.',
-        'H2 runs in memory, so the reports are lost when the server stops.',
-        'The Android app still calls the address of the first API, so the two parts are not connected yet.'
       ]
     }
   }

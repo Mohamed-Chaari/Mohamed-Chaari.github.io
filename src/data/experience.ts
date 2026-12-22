@@ -27,7 +27,7 @@ export const education: TimelineEntry[] = [
     period: 'Mar to Aug 2027',
     title: 'Exchange semester, Computer Science',
     place: 'Hochschule Karlsruhe (HKA)',
-    text: 'Admitted.'
+    text: 'Admitted. Courses are online and in blocks, so I can do my internship at the same time, anywhere in Germany.'
   },
   {
     period: 'Oct 2026 to Mar 2027',

@@ -24,7 +24,7 @@ export const profile = {
 
 // Used by Google and by link previews (LinkedIn, WhatsApp, ...).
 export const seo = {
-  title: 'Mohamed Chaari, data engineering student',
+  title: 'Mohamed Chaari, Data & ML engineering student',
   description:
     'I build data pipelines in Python, Spark, Kafka and Airflow. Looking for a mandatory data engineering internship in Germany from March 2027, for 3 to 6 months.'
 };
