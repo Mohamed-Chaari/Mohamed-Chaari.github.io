@@ -24,7 +24,7 @@ export function Hero() {
 
       <div className="relative mx-auto max-w-6xl px-4 pb-12 sm:px-6 lg:flex lg:items-center lg:justify-between lg:px-8 lg:py-16">
         <ProfilePhoto />
-        <div className="mt-5 lg:order-first lg:mt-0 lg:max-w-[56%]">
+        <div className="mt-7 lg:order-first lg:mt-0 lg:max-w-[56%]">
           <p className="text-accent text-sm font-medium">{profile.label}</p>
           <h1
             id="hero-heading"

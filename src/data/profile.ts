@@ -14,6 +14,8 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/chaari-mohamed/',
   // The PDF lives in public/cv.pdf. Replace that file to update your CV.
   cv: '/cv.pdf',
+  // The city under your photo.
+  location: 'Tübingen, Germany',
   // Your photo is public/photo.webp (700x800) and public/photo-280.webp (280x320).
   photoAlt: 'Portrait of Mohamed Chaari'
 };
