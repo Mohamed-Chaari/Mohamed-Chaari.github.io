@@ -1,6 +1,7 @@
 import { Download, Github, Linkedin, Mail } from 'lucide-react';
 
 import { ButtonLink } from '@/components/button-link';
+import { ProfilePhoto } from '@/components/home/profile-photo';
 import { NodeNetwork } from '@/components/home/node-network';
 import { profile } from '@/data/profile';
 
@@ -21,8 +22,9 @@ export function Hero() {
         <NodeNetwork />
       </div>
 
-      <div className="mx-auto max-w-6xl px-4 pt-4 pb-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="lg:max-w-[56%]">
+      <div className="relative mx-auto max-w-6xl px-4 pb-12 sm:px-6 lg:flex lg:items-center lg:justify-between lg:px-8 lg:py-16">
+        <ProfilePhoto />
+        <div className="mt-7 lg:order-first lg:mt-0 lg:max-w-[56%]">
           <p className="text-accent text-sm font-medium">{profile.label}</p>
           <h1
             id="hero-heading"

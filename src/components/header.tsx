@@ -67,6 +67,13 @@ export function Header() {
           ))}
         </ul>
 
+        <a
+          href={profile.cv}
+          download
+          className="hover:bg-muted hidden h-9 items-center rounded-md border px-3 text-sm font-medium transition-colors lg:inline-flex"
+        >
+          Download CV
+        </a>
         <ThemeToggle />
       </nav>
     </header>

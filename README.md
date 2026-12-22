@@ -17,15 +17,16 @@ Open <http://localhost:3000>. The page updates when you save a file.
 
 All text is in `src/data/`. You do not need to touch the components.
 
-| I want to change                 | File                         |
-| -------------------------------- | ---------------------------- |
-| Name, intro, availability, links | `src/data/profile.ts`        |
-| Projects and project pages       | `src/data/projects.ts`       |
-| Experience and education         | `src/data/experience.ts`     |
-| Skills and languages             | `src/data/skills.ts`         |
-| Certifications and their links   | `src/data/certifications.ts` |
-| CV                               | Replace `public/cv.pdf`      |
-| Colours                          | Top of `src/app/globals.css` |
+| I want to change                 | File                                                                        |
+| -------------------------------- | --------------------------------------------------------------------------- |
+| Name, intro, availability, links | `src/data/profile.ts`                                                       |
+| Projects and project pages       | `src/data/projects.ts`                                                      |
+| Experience and education         | `src/data/experience.ts`                                                    |
+| Skills and languages             | `src/data/skills.ts`                                                        |
+| Certifications and their links   | `src/data/certifications.ts`                                                |
+| CV                               | Replace `public/cv.pdf`                                                     |
+| Photo                            | Replace `public/photo.webp` (700x800) and `public/photo-280.webp` (280x320) |
+| Colours                          | Top of `src/app/globals.css`                                                |
 
 Two rules for the data files:
 
