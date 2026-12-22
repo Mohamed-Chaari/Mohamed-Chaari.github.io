@@ -5,13 +5,13 @@ import { CopyEmail } from '@/components/home/copy-email';
 import { ExternalLink } from '@/components/external-link';
 import { profile } from '@/data/profile';
 
-// A blue band. Inside it the accent colour is white, so links and focus rings stay readable.
+// The coloured band. Inside it the accent colour is white, so links and focus rings stay readable.
 export function Contact() {
   return (
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative overflow-hidden bg-[#185fa5] py-16 text-white [--accent:#fff] sm:py-20"
+      className="bg-band relative overflow-hidden py-16 text-white [--accent:#fff] sm:py-20"
     >
       <DataStreams place="contact" />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

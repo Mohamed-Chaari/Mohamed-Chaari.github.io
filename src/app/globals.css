@@ -1,29 +1,33 @@
 @import 'tailwindcss';
 
-/* Colours. :root is the dark theme (the default), .light is the light theme. */
+/* Colours. :root is the dark theme (the default), .light is the light theme.
+   To change the main colour, change --accent, --button, --button-hover and --band. */
 :root {
-  --background: oklch(0.145 0.01 257);
+  --background: oklch(0.145 0.006 50);
   --foreground: oklch(0.985 0 0);
-  --muted: oklch(0.24 0.01 257);
-  --muted-foreground: oklch(0.75 0.01 257);
-  --border: oklch(0.3 0.01 257);
-  --card: oklch(0.19 0.01 257);
-  /* Accent: #185FA5, made lighter so it is readable on the dark background. */
-  --accent: #74b2ee;
-  --button: #1f6db8;
-  --button-hover: #185fa5;
+  --muted: oklch(0.24 0.006 50);
+  --muted-foreground: oklch(0.75 0.006 50);
+  --border: oklch(0.3 0.006 50);
+  --card: oklch(0.19 0.006 50);
+  /* The accent is lighter here, so it is readable on the dark background. */
+  --accent: #ff8f57;
+  --button: #c2410c;
+  --button-hover: #9a3412;
+  /* The contact band, the same in both themes. */
+  --band: #b93c0b;
+  --band-soft: #ffe9dc;
 }
 
 .light {
-  --background: oklch(0.97 0.004 250);
+  --background: oklch(0.97 0.002 50);
   --foreground: oklch(0.16 0 0);
-  --muted: oklch(0.94 0.006 250);
+  --muted: oklch(0.94 0.003 50);
   --muted-foreground: oklch(0.46 0 0);
   --border: oklch(0.88 0 0);
   --card: oklch(1 0 0);
-  --accent: #185fa5;
-  --button: #185fa5;
-  --button-hover: #124a82;
+  --accent: #b93c0b;
+  --button: #c2410c;
+  --button-hover: #9a3412;
 }
 
 /* Makes the colours available as Tailwind classes: bg-card, text-accent, ... */
@@ -37,6 +41,8 @@
   --color-accent: var(--accent);
   --color-button: var(--button);
   --color-button-hover: var(--button-hover);
+  --color-band: var(--band);
+  --color-band-soft: var(--band-soft);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -71,5 +77,91 @@
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+
+/* Small effects. All of them are off for people who asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Data path: the steps light up one after the other, twice, and again on hover. */
+  [data-live] .flow-step {
+    animation: flow-step 1.8s ease-in-out 2;
+  }
+  .flow-card:hover .flow-step {
+    animation: flow-step-again 1.8s ease-in-out infinite;
+  }
+  [data-live] .flow-box {
+    animation: flow-box 2.4s ease-in-out 2;
+  }
+
+  /* The photo card leans towards the mouse and the block behind it moves away. */
+  .photo-tilt {
+    perspective: 900px;
+  }
+  .photo-tilt .photo-card {
+    transition: transform 0.25s ease-out;
+    transform: rotateY(calc(var(--tilt-x, 0) * 5deg))
+      rotateX(calc(var(--tilt-y, 0) * -5deg));
+  }
+  .photo-tilt .photo-block {
+    transition: transform 0.25s ease-out;
+    transform: translate(
+      calc(var(--tilt-x, 0) * -10px),
+      calc(var(--tilt-y, 0) * -10px)
+    );
+  }
+
+  /* Driven by scrolling. Browsers that do not know this show the finished state. */
+  @supports (animation-timeline: view()) {
+    .scroll-progress {
+      animation: grow-right linear both;
+      animation-timeline: scroll();
+    }
+    .timeline-line {
+      animation: grow-down linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 55%;
+    }
+  }
+}
+
+@keyframes flow-step {
+  25% {
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+  50% {
+    color: inherit;
+    transform: none;
+  }
+}
+/* The same movement under a second name, so hovering can start it again. */
+@keyframes flow-step-again {
+  25% {
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+  50% {
+    color: inherit;
+    transform: none;
+  }
+}
+@keyframes flow-box {
+  20% {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+  45% {
+    border-color: var(--border);
+    transform: none;
+  }
+}
+@keyframes grow-right {
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes grow-down {
+  from {
+    transform: scaleY(0);
   }
 }
