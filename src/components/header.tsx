@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 
 import { ThemeToggle } from '@/components/theme-toggle';
+import { useActiveSection } from '@/components/use-active-section';
 import { profile } from '@/data/profile';
 
 const links = [
@@ -15,11 +16,14 @@ const links = [
   { href: '/#contact', label: 'Contact' }
 ];
 
+const sectionIds = links.map((link) => link.href.replace('/#', ''));
+
 const linkStyle =
-  'text-muted-foreground hover:text-foreground block py-3 text-sm transition-colors md:py-2';
+  'block border-b-2 border-transparent py-3 text-sm transition-colors md:py-2';
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const active = useActiveSection(sectionIds);
   const close = () => setOpen(false);
 
   return (
@@ -60,7 +64,14 @@ export function Header() {
         >
           {links.map((link) => (
             <li key={link.href}>
-              <Link href={link.href} onClick={close} className={linkStyle}>
+              <Link
+                href={link.href}
+                onClick={close}
+                aria-current={
+                  link.href === `/#${active}` ? 'location' : undefined
+                }
+                className={`${linkStyle} ${link.href === `/#${active}` ? 'text-foreground md:border-accent' : 'text-muted-foreground hover:text-foreground'}`}
+              >
                 {link.label}
               </Link>
             </li>
