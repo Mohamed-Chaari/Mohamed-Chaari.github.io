@@ -1,4 +1,4 @@
-import { Download, Github, Linkedin } from 'lucide-react';
+import { Download, Github, Linkedin, Phone } from 'lucide-react';
 
 import { CopyEmail } from '@/components/home/copy-email';
 import { ExternalLink } from '@/components/external-link';
@@ -25,7 +25,14 @@ export function Contact() {
         <div className="mt-8">
           <CopyEmail email={profile.email} />
         </div>
-        <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+        <a
+          href={`tel:${profile.phone.replaceAll(' ', '')}`}
+          className="mt-1 inline-flex items-center gap-2.5 py-2 text-lg font-medium underline-offset-4 hover:underline"
+        >
+          <Phone className="size-5" aria-hidden />
+          {profile.phone}
+        </a>
+        <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
           <a
             href={profile.cv}
             download
