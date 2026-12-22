@@ -1,29 +1,49 @@
-import { Github, Linkedin } from 'lucide-react';
+import { Download, Github, Linkedin } from 'lucide-react';
 
 import { CopyEmail } from '@/components/home/copy-email';
 import { ExternalLink } from '@/components/external-link';
-import { Section } from '@/components/section';
 import { profile } from '@/data/profile';
 
+// A blue band. Inside it the accent colour is white, so links and focus rings stay readable.
 export function Contact() {
   return (
-    <Section id="contact" title="Contact">
-      <p className="text-muted-foreground max-w-xl leading-7">
-        {profile.availability} Email is the best way to reach me.
-      </p>
-      <div className="mt-6">
-        <CopyEmail email={profile.email} />
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="bg-[#185fa5] py-16 text-white [--accent:#fff] sm:py-20"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <h2
+          id="contact-heading"
+          className="text-3xl font-semibold tracking-tight sm:text-4xl"
+        >
+          Contact
+        </h2>
+        <p className="mt-5 max-w-xl leading-7 sm:text-lg sm:leading-8">
+          {profile.availability} Email is the best way to reach me.
+        </p>
+        <div className="mt-8">
+          <CopyEmail email={profile.email} />
+        </div>
+        <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+          <a
+            href={profile.cv}
+            download
+            className="inline-flex items-center gap-1.5 text-sm underline-offset-4 hover:underline"
+          >
+            <Download className="size-4" aria-hidden />
+            Download CV
+          </a>
+          <ExternalLink href={profile.github}>
+            <Github className="size-4" aria-hidden />
+            GitHub
+          </ExternalLink>
+          <ExternalLink href={profile.linkedin}>
+            <Linkedin className="size-4" aria-hidden />
+            LinkedIn
+          </ExternalLink>
+        </div>
       </div>
-      <div className="mt-6 flex flex-wrap gap-6">
-        <ExternalLink href={profile.github}>
-          <Github className="size-4" aria-hidden />
-          GitHub
-        </ExternalLink>
-        <ExternalLink href={profile.linkedin}>
-          <Linkedin className="size-4" aria-hidden />
-          LinkedIn
-        </ExternalLink>
-      </div>
-    </Section>
+    </section>
   );
 }

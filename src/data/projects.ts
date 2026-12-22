@@ -41,6 +41,8 @@ export type Project = {
   size: 'featured' | 'normal' | 'small';
   summary: string;
   tools: string[];
+  // Optional: the path of the data, shown on the card.
+  flow?: string[];
   repo?: string;
   codeNote?: string;
   figures?: { value: string; label: string }[];
@@ -159,6 +161,7 @@ export const projects: Project[] = [
     size: 'normal',
     summary:
       'Weather data for 221 cities in Tunisia’s 24 governorates: about 403,000 daily rows from 2020 to 2024, and current conditions refreshed every 15 minutes. Kafka feeds PostgreSQL, invalid messages go to a dead letter queue, and Airflow computes daily statistics.',
+    flow: ['Weather data', 'Kafka', 'PostgreSQL', 'FastAPI'],
     tools: ['Kafka', 'PostgreSQL', 'Airflow', 'FastAPI'],
     codeNote: 'Code available on request'
     // No "page" yet: my own part in the team still has to be written.
@@ -170,6 +173,7 @@ export const projects: Project[] = [
     size: 'normal',
     summary:
       'Football data from the Premier League, La Liga and Serie A, processed once a day. A producer sends API-Football data to Kafka, a PySpark job writes metrics to PostgreSQL, and a Plotly report shows the result.',
+    flow: ['API-Football', 'Kafka', 'PySpark', 'PostgreSQL', 'Report'],
     tools: [
       'Python',
       'Kafka',

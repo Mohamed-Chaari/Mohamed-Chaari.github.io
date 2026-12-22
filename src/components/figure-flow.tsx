@@ -9,25 +9,25 @@ type Props = {
 export function FigureFlow({ figures, note }: Props) {
   return (
     <div>
-      <ol className="grid grid-cols-2 gap-x-4 gap-y-5 sm:flex sm:gap-6">
+      <ol className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4 sm:gap-6">
         {figures.map((figure, index) => {
           const last = index === figures.length - 1;
           return (
             <li key={figure.label}>
-              <span className="flex items-center gap-3 sm:gap-6">
+              <span className="flex items-center gap-3">
                 <span
-                  className={`text-2xl font-semibold tabular-nums sm:text-3xl ${last ? 'text-accent' : ''}`}
+                  className={`text-2xl font-semibold tracking-tight tabular-nums sm:text-3xl lg:text-5xl ${last ? 'text-accent' : ''}`}
                 >
                   {figure.value}
                 </span>
                 {last ? null : (
                   <ChevronRight
-                    className="text-muted-foreground size-5 sm:ml-auto"
+                    className="text-muted-foreground size-5 sm:mx-auto"
                     aria-hidden
                   />
                 )}
               </span>
-              <span className="text-muted-foreground text-sm">
+              <span className="text-muted-foreground mt-1 block text-sm">
                 {figure.label}
               </span>
             </li>

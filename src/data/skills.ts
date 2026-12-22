@@ -27,14 +27,13 @@ export const skillGroups: SkillGroup[] = [
   {
     title: 'Studied in courses',
     items: ['AWS (S3, Redshift, Glue)', 'MongoDB', 'Cassandra', 'Neo4j']
-  },
-  {
-    title: 'Languages',
-    items: [
-      'Arabic (native)',
-      'English (upper-intermediate to advanced)',
-      'French (upper-intermediate to advanced)',
-      'German (beginner)'
-    ]
   }
+];
+
+// Shown under the skills.
+export const languages: { name: string; level: string }[] = [
+  { name: 'Arabic', level: 'Native' },
+  { name: 'English', level: 'Upper-intermediate to advanced' },
+  { name: 'French', level: 'Upper-intermediate to advanced' },
+  { name: 'German', level: 'Beginner' }
 ];

@@ -1,5 +1,5 @@
 // "status" is the small text under the title.
-// "link" is optional: paste the public certificate URL and a "View certificate" link appears.
+// "link" is optional: paste the public certificate URL and a "Certificate" link appears.
 
 export type Certification = {
   title: string;

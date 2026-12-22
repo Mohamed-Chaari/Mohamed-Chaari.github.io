@@ -9,16 +9,18 @@ export function FeaturedProject({ project }: { project: Project }) {
 
   return (
     <article className="bg-card overflow-hidden rounded-xl border lg:grid lg:grid-cols-2">
-      <div className="space-y-5 p-6 sm:p-8">
+      <div className="flex flex-col gap-5 p-6 sm:p-8">
         <div>
           <p className="text-muted-foreground text-sm">{project.kind}</p>
-          <h3 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
+          <h3 className="mt-1 text-2xl font-semibold tracking-tight sm:text-4xl">
             {project.title}
           </h3>
         </div>
-        <p className="leading-7">{project.summary}</p>
+        <p className="leading-7 sm:text-lg sm:leading-8">{project.summary}</p>
         <ToolList tools={project.tools} />
-        <ProjectLinks project={project} />
+        <div className="mt-auto pt-1">
+          <ProjectLinks project={project} />
+        </div>
       </div>
 
       {screenshot ? (
