@@ -1,33 +1,21 @@
 import js from '@eslint/js';
+import nextPlugin from '@next/eslint-plugin-next';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default [
+  { ignores: ['.next/**', 'out/**', 'node_modules/**', 'next-env.d.ts'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
     files: ['**/*.{ts,tsx}'],
-    languageOptions: {
-      parserOptions: {
-        projectService: true,
-        tsconfigRootDir: import.meta.dirname
-      },
-      globals: {
-        ...globals.browser,
-        ...globals.node
-      }
-    },
-    rules: {
-      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }]
-    }
+    languageOptions: { globals: { ...globals.browser, ...globals.node } }
   },
   {
-    ignores: [
-      '.next/**',
-      'node_modules/**',
-      'contentlayer/generated/**',
-      '.contentlayer/**',
-      'next-env.d.ts'
-    ]
+    plugins: { '@next/next': nextPlugin },
+    rules: {
+      ...nextPlugin.configs.recommended.rules,
+      ...nextPlugin.configs['core-web-vitals'].rules
+    }
   }
 ];
