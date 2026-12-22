@@ -3,7 +3,7 @@
 export const siteUrl = 'https://mohamed-chaari.github.io';
 
 export const profile = {
-  label: 'Data engineering student',
+  label: 'Data & ML engineering student',
   name: 'Mohamed Chaari',
   intro:
     'I build data pipelines in Python, Spark, Kafka and Airflow. I study computer science in Sfax, Tunisia, and I am on an Erasmus+ semester at the University of Tübingen.',
