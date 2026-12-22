@@ -18,11 +18,13 @@ export const skillGroups: SkillGroup[] = [
       'PostgreSQL',
       'FastAPI',
       'scikit-learn',
-      'DuckDB',
-      'dbt',
       'Docker',
       'Git'
     ]
+  },
+  {
+    title: 'Also used',
+    items: ['DuckDB', 'dbt']
   },
   {
     title: 'Studied in courses',
