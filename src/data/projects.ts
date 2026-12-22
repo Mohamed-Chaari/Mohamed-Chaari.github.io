@@ -52,7 +52,7 @@ export const projects: Project[] = [
   {
     slug: 'threatlake',
     title: 'ThreatLake',
-    kind: 'End-of-year academic project',
+    kind: 'Started at Acteol, continued as my end-of-year academic project',
     size: 'featured',
     summary:
       'Collects real attacks on honeypots from the HoneyDB community feed, cleans them in a Delta Lake with Spark, and flags the attacker IPs that behave differently from the rest.',

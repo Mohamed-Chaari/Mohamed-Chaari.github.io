@@ -16,6 +16,11 @@ export const certifications: Certification[] = [
     link: 'https://coursera.org/share/61efd7c38d7b03cef0355bb0f39596d0'
   },
   {
+    title: 'IBM Data Architecture',
+    provider: 'IBM',
+    status: 'Completed'
+  },
+  {
     title: 'IBM Data Warehouse Engineer',
     provider: 'IBM',
     status: 'Completed',

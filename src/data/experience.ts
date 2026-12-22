@@ -12,7 +12,7 @@ export const experience: TimelineEntry[] = [
     period: 'Jul to Aug 2026',
     title: 'Data Engineering Intern',
     place: 'Acteol, remote',
-    text: 'I built Python and PySpark pipelines that validate, clean and structure raw log data.'
+    text: 'I built Python and PySpark pipelines that validate, clean and structure raw log data. I also started ThreatLake there and built its first version.'
   },
   {
     period: 'Jul to Aug 2025',
@@ -23,6 +23,12 @@ export const experience: TimelineEntry[] = [
 ];
 
 export const education: TimelineEntry[] = [
+  {
+    period: 'Mar to Aug 2027',
+    title: 'Exchange semester, Computer Science',
+    place: 'Hochschule Karlsruhe (HKA)',
+    text: 'Admitted.'
+  },
   {
     period: 'Oct 2026 to Mar 2027',
     title: 'Erasmus+ semester',
