@@ -1,7 +1,7 @@
 // All project text lives here. The order in this list is the order on the site.
 //
 // - "slug" is the page address: 'goalflow' becomes /projects/goalflow. Do not change it later.
-// - "size" is 'featured' (wide, with a screenshot), 'normal' or 'small'.
+// - "size" is 'featured' (wide, with a screenshot) or 'normal'.
 // - "repo" is optional. If there is no public repo, use "codeNote" instead.
 // - "page" is optional. Without it, the project has a card but no page of its own.
 
@@ -38,7 +38,7 @@ export type Project = {
   slug: string;
   title: string;
   kind: string;
-  size: 'featured' | 'normal' | 'small';
+  size: 'featured' | 'normal';
   summary: string;
   tools: string[];
   // Optional: the path of the data, shown on the card.
