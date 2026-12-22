@@ -16,6 +16,7 @@ export const skillGroups: SkillGroup[] = [
       'Kafka',
       'Airflow',
       'PostgreSQL',
+      'TimescaleDB',
       'FastAPI',
       'scikit-learn',
       'Docker',
