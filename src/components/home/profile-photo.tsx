@@ -6,7 +6,7 @@ import { profile } from '@/data/profile';
 // Small above the name on phones, large on the right on desktop.
 export function ProfilePhoto() {
   return (
-    <figure className="relative -mt-8 w-32 shrink-0 lg:mt-0 lg:mr-8 lg:w-80">
+    <figure className="relative w-32 shrink-0 lg:mt-0 lg:mr-8 lg:w-80">
       <div
         aria-hidden
         className="bg-button absolute inset-0 translate-x-2 translate-y-2 rounded-xl lg:translate-x-4 lg:translate-y-4"
