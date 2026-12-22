@@ -1,48 +1,76 @@
-# Mohamed Chaari — Portfolio
+# Mohamed Chaari, portfolio
 
-Production-ready personal portfolio built with Next.js 15 App Router, strict TypeScript, Tailwind CSS v4, Framer Motion, Contentlayer2 MDX content, and a Web3Forms-powered contact form.
+My portfolio site: <https://mohamed-chaari.github.io>. It is a static Next.js site on GitHub Pages.
 
-## Setup
+## Run it
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Copy environment file:
-   ```bash
-   cp .env.example .env.local
-   ```
-3. Start development server:
-   ```bash
-   npm run dev
-   ```
+You need Node 20 or newer.
 
-## Add a project
+```bash
+npm install
+npm run dev
+```
 
-1. Copy `content/projects/_template.mdx`.
-2. Rename to `content/projects/your-project-slug.mdx`.
-3. Fill frontmatter fields and body content.
-4. Save file — it is picked up automatically for both the home project cards and dynamic `/projects/[slug]` page.
+Open <http://localhost:3000>. The page updates when you save a file.
 
-## Environment variables
+## Edit the content
 
-| Variable                    | Required | Description                      |
-| --------------------------- | -------- | -------------------------------- |
-| `NEXT_PUBLIC_WEB3FORMS_KEY` | Yes      | Public key used by contact form. |
+All text is in `src/data/`. You do not need to touch the components.
 
-## Deploy to GitHub Pages
+| I want to change                 | File                         |
+| -------------------------------- | ---------------------------- |
+| Name, intro, availability, links | `src/data/profile.ts`        |
+| Projects and project pages       | `src/data/projects.ts`       |
+| Experience and education         | `src/data/experience.ts`     |
+| Skills and languages             | `src/data/skills.ts`         |
+| Certifications and their links   | `src/data/certifications.ts` |
+| CV                               | Replace `public/cv.pdf`      |
+| Colours                          | Top of `src/app/globals.css` |
 
-1. In the repository settings, set **Pages → Source** to **GitHub Actions**.
-2. Add repository secret `NEXT_PUBLIC_WEB3FORMS_KEY`.
-3. Push to `main`.
-4. The workflow in `.github/workflows/deploy.yml` builds and deploys the static `out/` export.
+Two rules for the data files:
 
-## Validation
+- Keep the quotes and the comma: `title: 'GoalFlow',`
+- Inside the text, write `’` and not `'`. A straight quote ends the text.
 
-Run:
+### Add a project
+
+1. Open `src/data/projects.ts` and copy an existing block, from `{` to `},`.
+2. Change `slug`. It becomes the address: `slug: 'my-project'` gives `/projects/my-project`.
+3. Change the other texts. Leave out `page` if you only want a card on the home page.
+4. The home page, the project page and the sitemap update by themselves.
+
+### Add a screenshot
+
+Put two WebP files in `public/projects/`: `name.webp` (1280 px wide) and `name-640.webp`
+(640 px wide). Then add `file: 'name'` with an `alt` text in the `screenshots` list.
+
+`public/og-image.png` is the picture shown when someone shares the link. It is a normal image
+(1200 x 630), so its text does not follow `profile.ts`.
+
+## Check before you deploy
 
 ```bash
 npm run lint
 npm run typecheck
 npm run build
+```
+
+If you made a typo in a data file, one of these commands shows the file and the line.
+
+## Deploy
+
+Every push to `main` deploys the site. `.github/workflows/deploy.yml` builds it and publishes the
+`out/` folder. It takes a few minutes, and you can follow it in the **Actions** tab on GitHub.
+Other branches are never deployed.
+
+In the repository settings, **Pages > Source** must be **GitHub Actions**.
+
+## Folders
+
+```
+src/data/        the text of the site
+src/app/         pages, colours, icons, sitemap, robots.txt, 404
+src/components/  small building blocks (home/ and project/)
+src/lib/         page metadata and the hero animation
+public/          CV, share image, project screenshots
 ```
