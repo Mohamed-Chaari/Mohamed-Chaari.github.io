@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { ArrowDown, ArrowRight, ArrowUp } from 'lucide-react';
 
+import { LiveFlow } from '@/components/live-flow';
 import type { DiagramStep } from '@/data/projects';
 
 type Props = {
@@ -34,26 +35,31 @@ function InnerArrow() {
 export function Diagram({ steps, note }: Props) {
   return (
     <figure>
-      <ol className="flex flex-col gap-2 lg:flex-row lg:items-stretch">
-        {steps.map((boxes, index) => (
-          <Fragment key={boxes[0].title}>
-            {index > 0 ? <Arrow /> : null}
-            <li className="flex flex-col-reverse justify-center gap-2 lg:min-w-0 lg:flex-1 lg:flex-col">
-              {boxes.map((box, boxIndex) => (
-                <Fragment key={box.title}>
-                  {boxIndex > 0 ? <InnerArrow /> : null}
-                  <div className="bg-card rounded-lg border p-3 text-center">
-                    <p className="text-sm font-semibold">{box.title}</p>
-                    <p className="text-muted-foreground mt-1 text-xs leading-5">
-                      {box.text}
-                    </p>
-                  </div>
-                </Fragment>
-              ))}
-            </li>
-          </Fragment>
-        ))}
-      </ol>
+      <LiveFlow>
+        <ol className="flex flex-col gap-2 lg:flex-row lg:items-stretch">
+          {steps.map((boxes, index) => (
+            <Fragment key={boxes[0].title}>
+              {index > 0 ? <Arrow /> : null}
+              <li className="flex flex-col-reverse justify-center gap-2 lg:min-w-0 lg:flex-1 lg:flex-col">
+                {boxes.map((box, boxIndex) => (
+                  <Fragment key={box.title}>
+                    {boxIndex > 0 ? <InnerArrow /> : null}
+                    <div
+                      style={{ animationDelay: `${index * 0.3}s` }}
+                      className="flow-box bg-card rounded-lg border p-3 text-center"
+                    >
+                      <p className="text-sm font-semibold">{box.title}</p>
+                      <p className="text-muted-foreground mt-1 text-xs leading-5">
+                        {box.text}
+                      </p>
+                    </div>
+                  </Fragment>
+                ))}
+              </li>
+            </Fragment>
+          ))}
+        </ol>
+      </LiveFlow>
       <figcaption className="text-muted-foreground mt-4 max-w-3xl text-sm leading-6">
         {note}
       </figcaption>

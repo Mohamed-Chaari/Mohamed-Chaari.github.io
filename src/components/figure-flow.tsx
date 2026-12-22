@@ -1,5 +1,7 @@
 import { ChevronRight } from 'lucide-react';
 
+import { CountUp } from '@/components/count-up';
+
 type Props = {
   figures: { value: string; label: string }[];
   note?: string;
@@ -18,7 +20,7 @@ export function FigureFlow({ figures, note }: Props) {
                 <span
                   className={`text-2xl font-semibold tracking-tight tabular-nums sm:text-3xl lg:text-5xl ${last ? 'text-accent' : ''}`}
                 >
-                  {figure.value}
+                  <CountUp value={figure.value} />
                 </span>
                 {last ? null : (
                   <ChevronRight

@@ -11,7 +11,11 @@ function TimelineList({
   return (
     <div>
       <h3 className="mb-6 text-xl font-semibold">{title}</h3>
-      <ol className="space-y-9 border-l">
+      <ol className="relative space-y-9 border-l">
+        <li
+          aria-hidden
+          className="timeline-line bg-accent absolute inset-y-0 -left-px w-px origin-top"
+        />
         {entries.map((entry) => (
           <li key={entry.title} className="relative pl-6">
             <span

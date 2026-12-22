@@ -1,17 +1,18 @@
 import { MapPin } from 'lucide-react';
 
+import { PhotoTilt } from '@/components/home/photo-tilt';
 import { profile } from '@/data/profile';
 
-// The framed photo in the hero: a blue block behind, then a card with the photo and the city.
+// The framed photo in the hero: a coloured block behind, then a card with the photo and the city.
 // Small above the name on phones, large on the right on desktop.
 export function ProfilePhoto() {
   return (
-    <figure className="relative w-32 shrink-0 lg:mt-0 lg:mr-8 lg:w-80">
+    <PhotoTilt className="relative w-32 shrink-0 lg:mt-0 lg:mr-8 lg:w-80">
       <div
         aria-hidden
-        className="bg-button absolute inset-0 translate-x-2 translate-y-2 rounded-xl lg:translate-x-4 lg:translate-y-4"
+        className="photo-block bg-button absolute inset-0 translate-x-2 translate-y-2 rounded-xl lg:translate-x-4 lg:translate-y-4"
       />
-      <div className="bg-card relative rounded-xl border p-1.5 lg:p-3">
+      <div className="photo-card bg-card relative rounded-xl border p-1.5 lg:p-3">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/photo.webp"
@@ -28,6 +29,6 @@ export function ProfilePhoto() {
           {profile.location}
         </figcaption>
       </div>
-    </figure>
+    </PhotoTilt>
   );
 }
