@@ -24,7 +24,18 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: 'Also used',
-    items: ['DuckDB', 'dbt']
+    items: [
+      'DuckDB',
+      'dbt',
+      'Java',
+      'Bash',
+      'pandas',
+      'Linux',
+      'CI/CD',
+      'Data modeling',
+      'ETL/ELT',
+      'REST APIs'
+    ]
   },
   {
     title: 'Studied in courses',
@@ -35,7 +46,7 @@ export const skillGroups: SkillGroup[] = [
 // Shown under the skills.
 export const languages: { name: string; level: string }[] = [
   { name: 'Arabic', level: 'Native' },
-  { name: 'English', level: 'Upper-intermediate to advanced' },
-  { name: 'French', level: 'Upper-intermediate to advanced' },
+  { name: 'English', level: 'B2 to C1' },
+  { name: 'French', level: 'B2' },
   { name: 'German', level: 'Beginner' }
 ];
