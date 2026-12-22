@@ -8,7 +8,7 @@ export function FeaturedProject({ project }: { project: Project }) {
   const screenshot = project.page?.screenshots?.[0];
 
   return (
-    <article className="bg-card overflow-hidden rounded-xl border lg:grid lg:grid-cols-2">
+    <article className="bg-card hover:border-accent overflow-hidden rounded-xl border transition-[border-color,translate] duration-200 motion-safe:hover:-translate-y-1 lg:grid lg:grid-cols-2">
       <div className="flex flex-col gap-5 p-6 sm:p-8">
         <div>
           <p className="text-muted-foreground text-sm">{project.kind}</p>

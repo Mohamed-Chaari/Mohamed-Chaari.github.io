@@ -10,6 +10,8 @@ export const profile = {
   availability:
     'Looking for a mandatory data engineering internship in Germany from March 2027, for 3 to 6 months.',
   email: 'mohamed.chaari.cs@gmail.com',
+  // Public: everyone who opens the site can see it.
+  phone: '+49 179 1777655',
   github: 'https://github.com/Mohamed-Chaari',
   linkedin: 'https://www.linkedin.com/in/chaari-mohamed/',
   // The PDF lives in public/cv.pdf. Replace that file to update your CV.

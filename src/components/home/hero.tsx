@@ -1,8 +1,8 @@
 import { Download, Github, Linkedin, Mail } from 'lucide-react';
 
 import { ButtonLink } from '@/components/button-link';
+import { DataStreams } from '@/components/home/data-streams';
 import { ProfilePhoto } from '@/components/home/profile-photo';
-import { NodeNetwork } from '@/components/home/node-network';
 import { profile } from '@/data/profile';
 
 const links = [
@@ -17,18 +17,15 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="relative overflow-hidden"
     >
-      {/* Small screens: a thin band above the text. Large screens: the right side. */}
-      <div className="h-16 lg:absolute lg:inset-y-0 lg:right-0 lg:left-[62%] lg:h-auto">
-        <NodeNetwork />
-      </div>
+      <DataStreams place="hero" />
 
-      <div className="relative mx-auto max-w-6xl px-4 pb-12 sm:px-6 lg:flex lg:items-center lg:justify-between lg:px-8 lg:py-16">
+      <div className="relative mx-auto max-w-6xl px-4 pt-8 pb-12 sm:px-6 lg:flex lg:min-h-[38rem] lg:items-center lg:justify-between lg:px-8 lg:py-16">
         <ProfilePhoto />
-        <div className="mt-7 lg:order-first lg:mt-0 lg:max-w-[56%]">
+        <div data-text className="mt-7 lg:order-first lg:mt-0 lg:max-w-[56%]">
           <p className="text-accent text-sm font-medium">{profile.label}</p>
           <h1
             id="hero-heading"
-            className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl"
+            className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-7xl"
           >
             {profile.name}
           </h1>
